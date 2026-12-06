@@ -1,0 +1,8 @@
+name: astrbot_plugin_voice_tag
+display_name: 语音标签
+desc: 模型在正文写【语音：xxx】即可让该片段自动转语音发出，位置随标记、不调工具、兼容分段
+version: 1.0.0
+author: 夕小柠
+astrbot_version: ">=4.0.0"
+repo: https://github.com/hex530/astrbot_plugin_voice_tag
+contact: QQ 3678238280 / 插件群 720440381
