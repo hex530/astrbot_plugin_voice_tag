@@ -1,0 +1,137 @@
+{
+  "enable": {
+    "description": "总开关：是否启用语音标签（关闭后不注入提示词、不切标签）",
+    "type": "bool",
+    "default": true
+  },
+  "voice_tag_prompt": {
+    "description": "注入给模型的标签使用说明（可自行改写，标签形状须保留【语音：】）",
+    "type": "text",
+    "default": "你可以在回复里用【语音：内容】这个标记，把想让对方听到声音的少量字句包起来。例如：今天好想你呀【语音：今天好想你呀】。标记内的文字会被转成语音发出去，标记外的文字照常以文字发送。标记可以写在回复的任何位置，也可以出现多个，每条标记里放一句短话即可。标记必须写完整，以【语音：开头、以】结尾，不要在标记里再套标记。"
+  },
+  "tag_pattern": {
+    "description": "语音标签正则（默认匹配【语音：xxx】）",
+    "type": "string",
+    "default": "【语音[:：]\\s*(.*?)\\s*】"
+  },
+  "max_length": {
+    "description": "单条语音最大朗读字数（超过则跳过转语音，只发文字；0=不限）",
+    "type": "int",
+    "default": 200,
+    "hint": "范围 0-1000"
+  },
+  "enable_speak_tool": {
+    "description": "是否保留 speak 工具（让模型主动发语音；默认关）",
+    "type": "bool",
+    "default": false
+  },
+  "bilingual_tts": {
+    "description": "双语TTS：文字显示中文，语音朗读其他语言（需配翻译API）",
+    "type": "bool",
+    "default": false
+  },
+  "tts_language": {
+    "description": "TTS朗读语言",
+    "type": "string",
+    "default": "English",
+    "hint": "例如 English, Japanese, Korean"
+  },
+  "translate_api_base": {
+    "description": "翻译API地址（OpenAI兼容）",
+    "type": "string",
+    "default": ""
+  },
+  "translate_api_key": {
+    "description": "翻译API密钥",
+    "type": "string",
+    "default": ""
+  },
+  "translate_model": {
+    "description": "翻译模型（用便宜小模型即可）",
+    "type": "string",
+    "default": "gpt-4o-mini"
+  },
+  "tts_pause_markers": {
+    "description": "为 MiniMax TTS 添加 <#x#> 停顿标记",
+    "type": "bool",
+    "default": false
+  },
+  "use_file_service": {
+    "description": "生成的音频走文件服务转 URL（部分平台需要）",
+    "type": "bool",
+    "default": false
+  },
+  "max_processing_length": {
+    "description": "最大处理文本长度（超过则跳过清洗）",
+    "type": "int",
+    "default": 10000
+  },
+  "remove_patterns": {
+    "description": "清洗正则（匹配到的内容删除）",
+    "type": "list",
+    "items": {
+      "type": "string"
+    },
+    "default": [
+      "[（(][^（()]*[）)]",
+      "[＞>][＿_][＜<]",
+      "[＾^][＿_][＾^]",
+      "[oO][＿_][oO]",
+      "[xX][＿_][xX]",
+      "[－-][＿_][－-]",
+      "[★☆♪♫♬♩♡♥❤️💖💕💗💓💝💟💜💛💚💙🧡🤍🖤🤎💔❣️💋]",
+      "[→←↑↓↖↗↘↙↔↕↺↻]"
+    ]
+  },
+  "filter_words": {
+    "description": "直接过滤的字符和词",
+    "type": "list",
+    "items": {
+      "type": "string"
+    },
+    "default": [
+      "ω",
+      "Ω",
+      "σ",
+      "Σ",
+      "ε",
+      "д",
+      "Д",
+      "´",
+      "`",
+      "＝",
+      "∀",
+      "∇",
+      "orz",
+      "OTZ",
+      "QAQ",
+      "QWQ",
+      "TAT",
+      "TUT",
+      "www"
+    ]
+  },
+  "replacement_words": {
+    "description": "替换词（格式：原词|替换词）",
+    "type": "list",
+    "items": {
+      "type": "string"
+    },
+    "default": [
+      "233|哈哈哈",
+      "666|厉害",
+      "999|很棒",
+      "555|呜呜呜"
+    ]
+  },
+  "max_repeat_count": {
+    "description": "重复字符压缩（2=哈哈哈哈->哈哈；0=关闭）",
+    "type": "int",
+    "default": 2
+  },
+  "debug_mode": {
+    "description": "调试模式（日志打印清洗/翻译过程）",
+    "type": "bool",
+    "default": false
+  }
+}
